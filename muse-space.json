@@ -1,0 +1,11 @@
+{
+  "spec": "1",
+  "name": "无限画布",
+  "version": "1.0.0",
+  "category": "视频",
+  "tags": ["AI视频", "分镜", "无限画布", "提示词", "人物资产"],
+  "summary": "节点连线式 AI 影视创作工作台",
+  "requiredApps": [],
+  "cover": "screenshots/01.png",
+  "sources": []
+}

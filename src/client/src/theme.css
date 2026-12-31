@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 13px; --text-sm--line-height: 19px;
+  --text-base: 15px; --text-base--line-height: 22px;
+  --text-lg: 16px; --text-lg--line-height: 24px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0c;
+  --surface: #17171a;
+  --surface2: #1e1e22;
+  --text: #f2f2f5;
+  --dim: #9c9ca6;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #ffffff;
+  --accent2: #e8c476;
+  --on-accent: #111113;
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+html, body { background: var(--bg); color: var(--text); }
+body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+input, select, textarea { outline: none; }
+input:focus, select:focus, textarea:focus { border-color: rgba(255,255,255,0.45) !important; }
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* 生成面板：空白区是抓手光标（按住可拖面板），控件恢复各自光标不误导 */
+[data-gen-panel] button, [data-gen-panel] select, [data-gen-panel] label,
+[data-gen-panel] a, [data-gen-panel] summary,
+[data-gen-panel] [role="button"]:not([data-panel-grip]) { cursor: pointer; }
+[data-gen-panel] textarea, [data-gen-panel] input:not([type="range"]) { cursor: text; }
+
+/* 选中节点的连线流动动效：白色虚线沿上游→下游方向流动，虚线周期 20，与 strokeDasharray 8 12 对应 */
+.edge-flow { animation: edge-flow-move 0.85s linear infinite; }
+@keyframes edge-flow-move { to { stroke-dashoffset: -20px; } }
